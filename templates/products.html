@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Daftar Produk</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+  </head>
+
+  <body class="bg-gray-100">
+    <div class="max-w-7xl mx-auto py-10 px-5">
+      <h1 class="text-3xl font-bold text-gray-800 mb-6 text-center">
+        Daftar Produk
+      </h1>
+
+      <!-- SEARCH + FILTER -->
+      <div
+        class="flex flex-col md:flex-row md:items-center md:justify-between gap-3 mb-6"
+      >
+        <input
+          type="text"
+          placeholder="Cari nama produk..."
+          class="w-full md:w-1/3 px-4 py-2 border rounded-lg shadow-sm focus:ring focus:ring-blue-300"
+        />
+
+        <select
+          class="px-4 py-2 border rounded-lg shadow-sm focus:ring focus:ring-blue-300"
+        >
+          <option value="">Filter Jenis</option>
+          <option value="Elektronik">Elektronik</option>
+          <option value="Pakaian">Pakaian</option>
+          <option value="Makanan">Makanan</option>
+          <option value="Lainnya">Lainnya</option>
+        </select>
+      </div>
+
+      <!-- TABLE -->
+      <div class="overflow-x-auto bg-white shadow-lg rounded-xl">
+        <table class="min-w-full divide-y divide-gray-200">
+          <thead class="bg-gray-50">
+            <tr>
+              <th
+                class="px-6 py-3 text-left text-xs font-semibold text-gray-500 uppercase"
+              >
+                ID
+              </th>
+              <th
+                class="px-6 py-3 text-left text-xs font-semibold text-gray-500 uppercase"
+              >
+                Nama
+              </th>
+              <th
+                class="px-6 py-3 text-left text-xs font-semibold text-gray-500 uppercase"
+              >
+                Harga
+              </th>
+              <th
+                class="px-6 py-3 text-left text-xs font-semibold text-gray-500 uppercase"
+              >
+                Jenis
+              </th>
+              <th
+                class="px-6 py-3 text-left text-xs font-semibold text-gray-500 uppercase"
+              >
+                Stok
+              </th>
+              <th
+                class="px-6 py-3 text-left text-xs font-semibold text-gray-500 uppercase"
+              >
+                Foto
+              </th>
+              <th
+                class="px-6 py-3 text-left text-xs font-semibold text-gray-500 uppercase"
+              >
+                Masuk
+              </th>
+              <th
+                class="px-6 py-3 text-left text-xs font-semibold text-gray-500 uppercase"
+              >
+                Keluar
+              </th>
+              <th
+                class="px-6 py-3 text-left text-xs font-semibold text-gray-500 uppercase"
+              >
+                Aksi
+              </th>
+            </tr>
+          </thead>
+
+          <tbody class="bg-white divide-y divide-gray-200">
+            {{range .products}}
+            <tr class="hover:bg-gray-100 transition">
+              <td class="px-6 py-4 text-sm text-gray-700">{{.ID}}</td>
+              <td class="px-6 py-4 text-sm text-gray-700 font-medium">
+                {{.Nama}}
+              </td>
+              <td class="px-6 py-4 text-sm text-green-700 font-semibold">
+                Rp {{.Harga}}
+              </td>
+              <td class="px-6 py-4 text-sm text-gray-700">{{.Jenis}}</td>
+              <td class="px-6 py-4 text-sm text-gray-700">{{.Stok}}</td>
+
+              <td class="px-6 py-4">
+                <img
+                  src="/uploads/{{.Foto}}"
+                  class="w-20 h-20 object-cover rounded-lg shadow"
+                />
+              </td>
+
+              <td class="px-6 py-4 text-sm text-gray-700">{{.TanggalMasuk}}</td>
+              <td class="px-6 py-4 text-sm text-gray-700">
+                {{.TanggalKeluar}}
+              </td>
+
+              <td class="px-6 py-4 flex gap-2">
+                <!-- Detail -->
+                <button
+                  class="bg-blue-600 text-white px-3 py-1 rounded-lg hover:bg-blue-700"
+                >
+                  Detail
+                </button>
+
+                <!-- Edit -->
+                <button
+                  class="bg-yellow-500 text-white px-3 py-1 rounded-lg hover:bg-yellow-600"
+                >
+                  Edit
+                </button>
+
+                <!-- Delete -->
+                <button
+                  class="bg-red-600 text-white px-3 py-1 rounded-lg hover:bg-red-700"
+                >
+                  Delete
+                </button>
+              </td>
+            </tr>
+            {{end}}
+          </tbody>
+        </table>
+      </div>
+
+      <!-- PAGINATION -->
+      <div class="flex justify-center mt-6">
+        <nav class="inline-flex shadow-sm rounded-md">
+          <a class="px-4 py-2 bg-white border hover:bg-gray-100">Prev</a>
+          <a class="px-4 py-2 bg-white border hover:bg-gray-100">1</a>
+          <a class="px-4 py-2 bg-white border hover:bg-gray-100">2</a>
+          <a class="px-4 py-2 bg-white border hover:bg-gray-100">3</a>
+          <a class="px-4 py-2 bg-white border hover:bg-gray-100">Next</a>
+        </nav>
+      </div>
+    </div>
+
+    <!-- MODAL DETAIL (dummy) -->
+    <div
+      class="hidden fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center"
+      id="modalDetail"
+    >
+      <div class="bg-white p-6 rounded-xl w-96 shadow-xl">
+        <h2 class="text-xl font-bold mb-4">Detail Produk</h2>
+        <p class="text-gray-700">Data detail nanti muncul di sini</p>
+
+        <button
+          class="mt-4 w-full bg-blue-600 text-white py-2 rounded-lg hover:bg-blue-700"
+        >
+          Tutup
+        </button>
+      </div>
+    </div>
+  </body>
+</html>
